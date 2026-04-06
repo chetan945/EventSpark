@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register / Contact — EventSpark</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="contact.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">EventSpark</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="event-detail.html">Details</a></li>
+      <li><a href="contact.html" class="nav-cta active">Register</a></li>
+    </ul>
+    <div class="nav-right">
+      <div id="authArea"></div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="contact-header page-top">
+    <div class="ch-bg">
+      <div class="ch-orb ch-orb1"></div>
+      <div class="ch-orb ch-orb2"></div>
+      <div class="ch-orb ch-orb3"></div>
+    </div>
+    <div class="container" style="position:relative;z-index:1;text-align:center;">
+      <span class="section-label">Join the Experience</span>
+      <h1 class="section-title">Register & <span>Connect</span></h1>
+      <p class="ch-sub">Fill in your details to register for events or get in touch with our team.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT BODY -->
+  <section class="contact-body">
+    <div class="container contact-layout">
+
+      <!-- LEFT: INFO CARDS -->
+      <div class="contact-info">
+        <div class="info-tile">
+          <div class="tile-icon">📧</div>
+          <div class="tile-text">
+            <h4>Email Us</h4>
+            <p>hello@eventspark.in</p>
+            <p>support@eventspark.in</p>
+          </div>
+        </div>
+        <div class="info-tile">
+          <div class="tile-icon">📞</div>
+          <div class="tile-text">
+            <h4>Call Us</h4>
+            <p>+91 98765 43210</p>
+            <p>Mon–Sat, 9AM–6PM</p>
+          </div>
+        </div>
+        <div class="info-tile">
+          <div class="tile-icon">📍</div>
+          <div class="tile-text">
+            <h4>Visit Us</h4>
+            <p>EventSpark HQ</p>
+            <p>Nashik, Maharashtra — 422001</p>
+          </div>
+        </div>
+        <div class="info-tile">
+          <div class="tile-icon">🕐</div>
+          <div class="tile-text">
+            <h4>Office Hours</h4>
+            <p>Mon–Fri: 9AM – 6PM</p>
+            <p>Sat: 10AM – 2PM</p>
+          </div>
+        </div>
+
+        <!-- SOCIAL -->
+        <div class="social-row">
+          <a href="#" class="social-btn">🐦 Twitter</a>
+          <a href="#" class="social-btn">📘 Facebook</a>
+          <a href="#" class="social-btn">📸 Instagram</a>
+          <a href="#" class="social-btn">💼 LinkedIn</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="contact-form-wrap">
+        <!-- TABS -->
+        <div class="form-tabs">
+          <button class="tab-btn active" id="tab-register" onclick="switchTab('register')">📋 Register for Event</button>
+          <button class="tab-btn" id="tab-contact" onclick="switchTab('contact')">✉️ Contact Us</button>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div class="form-panel active" id="panel-register">
+          <form id="registerForm" onsubmit="submitRegister(event)" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regFirstName">First Name *</label>
+                <input type="text" id="regFirstName" placeholder="Rahul" />
+                <span class="field-error" id="err-regFirstName"></span>
+              </div>
+              <div class="form-group">
+                <label for="regLastName">Last Name *</label>
+                <input type="text" id="regLastName" placeholder="Sharma" />
+                <span class="field-error" id="err-regLastName"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email Address *</label>
+              <input type="email" id="regEmail" placeholder="rahul@example.com" />
+              <span class="field-error" id="err-regEmail"></span>
+            </div>
+            <div class="form-group">
+              <label for="regPhone">Phone Number *</label>
+              <input type="tel" id="regPhone" placeholder="+91 98765 43210" />
+              <span class="field-error" id="err-regPhone"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="regEvent">Select Event *</label>
+                <select id="regEvent">
+                  <option value="">-- Loading Events... --</option>
+                </select>
+                <span class="field-error" id="err-regEvent"></span>
+              </div>
+              <div class="form-group">
+                <label for="regTickets">No. of Tickets *</label>
+                <input type="number" id="regTickets" min="1" placeholder="e.g. 2" value="1" />
+                <span class="field-error" id="err-regTickets"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="regOrg">College / Organisation</label>
+              <input type="text" id="regOrg" placeholder="Pune University / Infosys" />
+            </div>
+            <div class="form-group">
+              <label for="regNote">Additional Note</label>
+              <textarea id="regNote" rows="3" placeholder="Any special requirements or questions..."></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="regAgree" />
+              <label for="regAgree">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></label>
+            </div>
+            <span class="field-error" id="err-regAgree"></span>
+            <button type="submit" class="btn btn-primary submit-btn">
+              <span id="regBtnText">Proceed to Payment 💳</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- PAYMENT PANEL -->
+        <div class="form-panel" id="panel-payment">
+          <div style="text-align:center; margin-bottom: 2rem;">
+            <h3>Payment Details</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Complete your purchase to secure your tickets.</p>
+          </div>
+          
+          <div class="order-summary">
+            <div class="summary-row"><span>Event:</span> <strong id="payEventName">--</strong></div>
+            <div class="summary-row"><span>Tickets:</span> <strong id="payTicketCount">--</strong></div>
+            <div class="summary-row"><span>Price per Ticket:</span> <strong>₹500</strong></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row total-row"><span>Total Amount:</span> <strong id="payTotalAmount">₹0</strong></div>
+          </div>
+
+          <!-- UPI PAY BUTTON -->
+          <div class="upi-pay-section" style="text-align:center; padding: 1.5rem; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; margin: 1.5rem 0;">
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem;">Pay securely via UPI</p>
+            <p style="font-size: 1.8rem; font-weight: 800; margin-bottom: 0.25rem;" id="payDisplayAmount">₹0</p>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.25rem;">to <strong style="color:var(--accent);">chetanbhavsar@slc</strong></p>
+            
+            <button type="button" class="btn btn-primary upi-pay-btn" id="upiPayBtn" onclick="openUpiPayment()" style="width:100%; padding: 0.9rem 1.5rem; font-size: 1rem; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+              <span style="font-size:1.3rem;">💸</span> Pay ₹<span id="upiBtnAmount">0</span> via UPI
+            </button>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.75rem;">Opens your UPI app (GPay, PhonePe, Paytm, etc.)</p>
+          </div>
+
+          <!-- AFTER PAYMENT VERIFICATION -->
+          <form id="paymentForm" onsubmit="verifyPayment(event)" novalidate>
+            <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;">
+              <p style="font-weight: 700; margin-bottom: 0.75rem; font-size: 0.95rem;">✅ After completing payment, enter your UTR below:</p>
+              <div class="form-group">
+                <label for="payUtr">Transaction Reference (UTR) *</label>
+                <input type="text" id="payUtr" placeholder="Enter 12-digit UPI transaction reference" />
+                <span class="field-error" id="err-payUtr"></span>
+              </div>
+            </div>
+            
+            <div class="form-row" style="margin-top: 1rem;">
+              <button type="button" class="btn btn-outline" onclick="backToRegister()" style="width: 100%;">Back</button>
+              <button type="submit" class="btn btn-primary submit-btn" style="width: 100%;">
+                <span id="payBtnText">Confirm Payment 🚀</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="form-panel" id="panel-contact">
+          <form id="contactForm" onsubmit="submitContact(event)" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ctName">Your Name *</label>
+                <input type="text" id="ctName" placeholder="Your full name" />
+                <span class="field-error" id="err-ctName"></span>
+              </div>
+              <div class="form-group">
+                <label for="ctEmail">Email Address *</label>
+                <input type="email" id="ctEmail" placeholder="you@example.com" />
+                <span class="field-error" id="err-ctEmail"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="ctSubject">Subject *</label>
+              <input type="text" id="ctSubject" placeholder="How can we help?" />
+              <span class="field-error" id="err-ctSubject"></span>
+            </div>
+            <div class="form-group">
+              <label for="ctType">Query Type</label>
+              <select id="ctType">
+                <option value="general">General Inquiry</option>
+                <option value="host">Host an Event</option>
+                <option value="sponsor">Sponsorship</option>
+                <option value="support">Technical Support</option>
+                <option value="media">Media / Press</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ctMessage">Message *</label>
+              <textarea id="ctMessage" rows="5" placeholder="Tell us more about your query..."></textarea>
+              <span class="field-error" id="err-ctMessage"></span>
+            </div>
+            <button type="submit" class="btn btn-primary submit-btn">
+              <span id="ctBtnText">Send Message ✉️</span>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <div class="modal-icon" id="modalIcon">🎉</div>
+      <h2 id="modalTitle">Registration Confirmed!</h2>
+      <p id="modalMsg">You have successfully registered. Check your email for confirmation.</p>
+      
+      <!-- QR TICKET CARD -->
+      <div id="qrTicketContainer" style="display:none; margin: 1.5rem auto; max-width: 320px;">
+        <div id="qrTicketCard" style="
+          background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+          border: 1px solid rgba(255,255,255,0.12);
+          border-radius: 20px; padding: 1.5rem; text-align: center;
+          position: relative; overflow: hidden;
+          box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        ">
+          <!-- Decorative circles -->
+          <div style="position:absolute; top:-20px; right:-20px; width:80px; height:80px; border-radius:50%; background:rgba(255,60,172,0.15);"></div>
+          <div style="position:absolute; bottom:-15px; left:-15px; width:60px; height:60px; border-radius:50%; background:rgba(43,134,197,0.15);"></div>
+          
+          <p style="font-size:0.7rem; text-transform:uppercase; letter-spacing:2px; color:#ff3cac; font-weight:800; margin-bottom:0.5rem;">🎟️ Event Ticket</p>
+          <h3 id="ticketEventName" style="font-size:1.1rem; margin-bottom:0.25rem; color:#fff;">Event Name</h3>
+          <p id="ticketHolderName" style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin-bottom:1rem;">Ticket Holder</p>
+          
+          <div style="background:#fff; border-radius:12px; padding:10px; display:inline-block; margin-bottom:0.75rem;">
+            <img id="qrCodeImg" src="" alt="QR Ticket" style="width:140px; height:140px; display:block;">
+          </div>
+          
+          <div style="display:flex; justify-content:space-between; padding:0.6rem 0; border-top:1px dashed rgba(255,255,255,0.1); margin-top:0.5rem; font-size:0.75rem; color:rgba(255,255,255,0.5);">
+            <div><span style="display:block; font-weight:700; color:#2b86c5;" id="ticketQty">1</span>Tickets</div>
+            <div><span style="display:block; font-weight:700; color:#00e676;" id="ticketAmount">₹0</span>Paid</div>
+            <div><span style="display:block; font-weight:700; color:#ff3cac;" id="ticketStatus">CONFIRMED</span>Status</div>
+          </div>
+          <p style="font-size:0.65rem; color:rgba(255,255,255,0.3); margin-top:0.5rem;">Show this QR at the venue entrance</p>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+        <a href="my-events.html" class="btn btn-outline" style="text-decoration:none;">🎫 View My Tickets</a>
+        <button class="btn btn-primary" onclick="closeModal()">Back to Events →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">EventSpark</a>
+        <p>Your one-stop destination for discovering and managing all types of events across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Browse Events</a></li>
+          <li><a href="contact.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="events.html?cat=college">College Events</a></li>
+          <li><a href="events.html?cat=corporate">Corporate</a></li>
+          <li><a href="events.html?cat=concert">Concerts</a></li>
+          <li><a href="events.html?cat=general">General</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📧 hello@eventspark.in</a></li>
+          <li><a href="#">📞 +91 98765 43210</a></li>
+          <li><a href="#">📍 Nashik, Maharashtra</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>EventSpark</span>. Built with ❤️ as an Internship Project.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="script.js"></script>
+  <script src="contact.js"></script>
+</body>
+</html>

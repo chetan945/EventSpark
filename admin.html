@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — EventSpark</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">EventSpark</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="event-detail.html">Details</a></li>
+      <li><a href="contact.html" class="nav-cta">Register</a></li>
+    </ul>
+    <div class="nav-right">
+      <div id="authArea"></div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ADMIN LOGIN FORM -->
+  <div class="admin-login-wrapper page-top" id="adminLoginSection">
+    <div class="admin-login-card">
+      <div class="admin-login-icon">🛡️</div>
+      <h2>Admin Login</h2>
+      <p class="admin-login-subtitle">Enter your admin credentials to access the dashboard</p>
+      <form id="adminLoginForm" onsubmit="adminLogin(event)">
+        <div class="form-group">
+          <label for="adminEmail">Admin Email</label>
+          <input type="email" id="adminEmail" placeholder="admin@eventspark.in" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Password</label>
+          <div class="password-wrapper">
+            <input type="password" id="adminPassword" placeholder="Enter admin password" required />
+            <button type="button" class="pw-toggle" onclick="document.getElementById('adminPassword').type = document.getElementById('adminPassword').type === 'password' ? 'text' : 'password'">👁️</button>
+          </div>
+        </div>
+        <div class="field-error" id="adminLoginError" style="text-align:center;margin-bottom:0.75rem;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;" id="adminLoginBtn">
+          <span id="adminLoginBtnText">Sign In to Dashboard →</span>
+        </button>
+      </form>
+      <a href="index.html" class="admin-back-link">← Back to Home</a>
+    </div>
+  </div>
+
+  <!-- ACCESS DENIED (wrong credentials) -->
+  <div class="access-denied page-top" id="accessDenied" style="display:none;">
+    <div class="denied-icon">🔒</div>
+    <h2>Access Denied</h2>
+    <p>This account does not have admin privileges. Please use the correct admin email.</p>
+    <button class="btn btn-primary" onclick="showAdminLogin()">Try Again →</button>
+  </div>
+
+  <!-- ADMIN LOADING -->
+  <div class="admin-loading page-top" id="adminLoading" style="display:none;">
+    <div class="spinner"></div>
+    <p>Verifying admin access...</p>
+  </div>
+
+  <!-- ADMIN DASHBOARD (hidden until verified) -->
+  <div id="adminDashboard" style="display:none;">
+
+    <!-- HEADER -->
+    <section class="admin-header">
+      <div class="ah-bg">
+        <div class="ah-orb ah-orb1"></div>
+        <div class="ah-orb ah-orb2"></div>
+      </div>
+      <div class="container">
+        <span class="section-label">Admin Panel</span>
+        <h1 class="section-title">Dashboard <span>Overview</span></h1>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-number" id="statRegistrations">0</div>
+            <div class="stat-label">Registrations</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🎙️</div>
+            <div class="stat-number" id="statHostRequests">0</div>
+            <div class="stat-label">Host Requests</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🎉</div>
+            <div class="stat-number" id="statEvents">0</div>
+            <div class="stat-label">Live Events</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✉️</div>
+            <div class="stat-number" id="statMessages">0</div>
+            <div class="stat-label">Messages</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-number" id="statRevenue">₹0</div>
+            <div class="stat-label">Revenue</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN BODY -->
+    <section class="admin-body" style="padding-bottom:4rem;">
+      <div class="container">
+
+        <!-- TABS -->
+        <div class="admin-tabs" id="adminTabs">
+          <button class="admin-tab active" data-tab="registrations">
+            📋 Registrations <span class="tab-badge" id="badgeReg">0</span>
+          </button>
+          <button class="admin-tab" data-tab="hostRequests">
+            🎙️ Host Requests <span class="tab-badge" id="badgeHost">0</span>
+          </button>
+          <button class="admin-tab" data-tab="events">
+            🎉 Events <span class="tab-badge" id="badgeEvents">0</span>
+          </button>
+          <button class="admin-tab" data-tab="messages">
+            ✉️ Messages <span class="tab-badge" id="badgeMsg">0</span>
+          </button>
+          <button class="admin-tab" data-tab="payments">
+            💳 Payments <span class="tab-badge" id="badgePay">0</span>
+          </button>
+        </div>
+
+        <!-- PANEL: REGISTRATIONS -->
+        <div class="admin-panel active" id="panel-registrations">
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <h3>📋 All Registrations</h3>
+              <div class="table-actions">
+                <input type="text" class="admin-search" placeholder="Search registrations..." id="searchReg" oninput="filterTable('registrations')" />
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="admin-table" id="tableRegistrations">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Event</th>
+                    <th>Tickets</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyRegistrations"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="emptyReg" style="display:none;">
+              <div class="empty-icon">📋</div>
+              <h3>No registrations yet</h3>
+              <p>Registrations will appear here when users register for events.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: HOST REQUESTS -->
+        <div class="admin-panel" id="panel-hostRequests">
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <h3>🎙️ Host Event Requests</h3>
+              <div class="table-actions">
+                <input type="text" class="admin-search" placeholder="Search requests..." id="searchHost" oninput="filterTable('hostRequests')" />
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="admin-table" id="tableHostRequests">
+                <thead>
+                  <tr>
+                    <th>Organiser</th>
+                    <th>Event Name</th>
+                    <th>Category</th>
+                    <th>City</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyHostRequests"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="emptyHost" style="display:none;">
+              <div class="empty-icon">🎙️</div>
+              <h3>No host requests yet</h3>
+              <p>Host event requests will appear here for your review.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: EVENTS -->
+        <div class="admin-panel" id="panel-events">
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <h3>🎉 Live Events</h3>
+              <div class="table-actions">
+                <input type="text" class="admin-search" placeholder="Search events..." id="searchEvents" oninput="filterTable('events')" />
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="admin-table" id="tableEvents">
+                <thead>
+                  <tr>
+                    <th>Icon</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Price</th>
+                    <th>Featured</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyEvents"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="emptyEvents" style="display:none;">
+              <div class="empty-icon">🎉</div>
+              <h3>No events yet</h3>
+              <p>Events will appear here once they are added or approved.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: MESSAGES -->
+        <div class="admin-panel" id="panel-messages">
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <h3>✉️ Contact Messages</h3>
+              <div class="table-actions">
+                <input type="text" class="admin-search" placeholder="Search messages..." id="searchMessages" oninput="filterTable('messages')" />
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="admin-table" id="tableMessages">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Type</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyMessages"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="emptyMsg" style="display:none;">
+              <div class="empty-icon">✉️</div>
+              <h3>No messages yet</h3>
+              <p>Contact form messages will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL: PAYMENTS -->
+        <div class="admin-panel" id="panel-payments">
+          <div class="admin-table-wrap">
+            <div class="admin-table-header">
+              <h3>💳 Payment Records</h3>
+              <div class="table-actions">
+                <input type="text" class="admin-search" placeholder="Search payments..." id="searchPayments" oninput="filterTable('payments')" />
+              </div>
+            </div>
+            <div class="table-container">
+              <table class="admin-table" id="tablePayments">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Event</th>
+                    <th>Tickets</th>
+                    <th>Amount</th>
+                    <th>UTR</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyPayments"></tbody>
+              </table>
+            </div>
+            <div class="empty-state" id="emptyPay" style="display:none;">
+              <div class="empty-icon">💳</div>
+              <h3>No payments yet</h3>
+              <p>Payment records will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ADMIN MODAL (Edit/View) -->
+  <div class="admin-modal-overlay" id="adminModal">
+    <div class="admin-modal">
+      <h3 id="modalTitle">Edit Record</h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeAdminModal()">Cancel</button>
+        <button class="btn btn-primary" id="modalSaveBtn" onclick="saveModalData()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">EventSpark</a>
+        <p>Your one-stop destination for discovering and managing all types of events across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Browse Events</a></li>
+          <li><a href="contact.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="events.html?cat=college">College Events</a></li>
+          <li><a href="events.html?cat=corporate">Corporate</a></li>
+          <li><a href="events.html?cat=concert">Concerts</a></li>
+          <li><a href="events.html?cat=general">General</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📧 hello@eventspark.in</a></li>
+          <li><a href="#">📞 +91 98765 43210</a></li>
+          <li><a href="#">📍 Nashik, Maharashtra</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>EventSpark</span>. Built with ❤️ as an Internship Project.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="script.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

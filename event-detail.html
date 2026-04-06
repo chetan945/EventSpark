@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details — EventSpark</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="event-detail.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">EventSpark</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="event-detail.html" class="active">Details</a></li>
+      <li><a href="contact.html" class="nav-cta">Register</a></li>
+    </ul>
+    <div class="nav-right">
+      <div id="authArea"></div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- DETAIL CONTENT -->
+  <main class="detail-main page-top" id="detailMain">
+    <div class="container">
+
+      <!-- BACK -->
+      <a href="events.html" class="back-link">← Back to Events</a>
+
+      <!-- HERO BANNER -->
+      <div class="detail-banner" id="detailBanner">
+        <div class="banner-emoji" id="bannerEmoji">🎓</div>
+        <div class="banner-overlay"></div>
+        <div class="banner-content">
+          <div id="bannerBadge"></div>
+          <h1 id="detailTitle">Loading...</h1>
+          <div class="banner-meta" id="bannerMeta"></div>
+        </div>
+      </div>
+
+      <!-- DETAIL GRID -->
+      <div class="detail-grid">
+
+        <!-- LEFT: INFO -->
+        <div class="detail-info">
+          <div class="info-card">
+            <h2 class="info-section-title">About This Event</h2>
+            <p id="detailDesc" class="detail-description">Loading description...</p>
+
+            <div class="detail-highlights" id="detailHighlights"></div>
+          </div>
+
+          <div class="info-card">
+            <h2 class="info-section-title">Schedule</h2>
+            <div class="schedule-list" id="scheduleList"></div>
+          </div>
+
+          <div class="info-card">
+            <h2 class="info-section-title">Speakers / Performers</h2>
+            <div class="speakers-grid" id="speakersList"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: SIDEBAR -->
+        <aside class="detail-sidebar">
+          <div class="sidebar-card sticky-card">
+            <div class="price-box" id="priceBox"></div>
+            <a id="registerBtn" href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:1rem;">Register Now →</a>
+            <button class="btn btn-outline" style="width:100%;justify-content:center;" onclick="shareEvent()">🔗 Share Event</button>
+
+            <div class="detail-meta-list" id="detailMetaList"></div>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- RELATED EVENTS -->
+      <section class="related-section">
+        <h2 class="section-title" style="font-size:2rem;">Related <span>Events</span></h2>
+        <div class="events-grid" id="relatedEvents"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">EventSpark</a>
+        <p>Your one-stop destination for discovering and managing all types of events across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Browse Events</a></li>
+          <li><a href="contact.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="events.html?cat=college">College Events</a></li>
+          <li><a href="events.html?cat=corporate">Corporate</a></li>
+          <li><a href="events.html?cat=concert">Concerts</a></li>
+          <li><a href="events.html?cat=general">General</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📧 hello@eventspark.in</a></li>
+          <li><a href="#">📞 +91 98765 43210</a></li>
+          <li><a href="#">📍 Nashik, Maharashtra</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>EventSpark</span>. Built with ❤️ as an Internship Project.</p>
+    </div>
+  </footer>
+
+  <!-- SHARE TOAST -->
+  <div class="toast" id="shareToast">🔗 Link copied to clipboard!</div>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="script.js"></script>
+  <script src="event-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── EVENTS ──
+    // Anyone can read events (public listing)
+    // Authenticated users can write (admin manages via code-level check)
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // ── EVENT DETAILS ──
+    match /event_details/{detailId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // ── REGISTRATIONS ──
+    // Authenticated users can create their own registrations
+    // Authenticated users can read/update/delete (admin manages via code)
+    match /registrations/{regId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // ── PAYMENTS ──
+    match /payments/{payId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // ── HOST REQUESTS ──
+    match /host_requests/{requestId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // ── CONTACT MESSAGES ──
+    match /contact_messages/{msgId} {
+      allow read, write: if request.auth != null;
+    }
+
+    // ── NEWSLETTER ──
+    match /newsletter/{subId} {
+      allow read, write: if true;
+    }
+
+    // ── ADMINS ──
+    match /admins/{adminId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null;
+    }
+  }
+}

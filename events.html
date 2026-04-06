@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Events — EventSpark</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="events.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">EventSpark</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html" class="active">Events</a></li>
+      <li><a href="event-detail.html">Details</a></li>
+      <li><a href="contact.html" class="nav-cta">Register</a></li>
+    </ul>
+    <div class="nav-right">
+      <div id="authArea"></div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="events-header page-top">
+    <div class="eh-bg">
+      <div class="eh-orb eh-orb1"></div>
+      <div class="eh-orb eh-orb2"></div>
+    </div>
+    <div class="container" style="position:relative;z-index:1;">
+      <span class="section-label">All Events</span>
+      <h1 class="section-title">Explore <span>Events</span></h1>
+      <p class="eh-sub">Discover events across India — college fests, concerts, corporate summits and more.</p>
+
+      <!-- SEARCH BAR -->
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search events, venues, cities..." />
+        <button class="btn btn-primary" onclick="applySearch()">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTERS + EVENTS -->
+  <section class="events-body">
+    <div class="container events-layout">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside class="filters-sidebar">
+        <div class="filter-block">
+          <h4 class="filter-title">Category</h4>
+          <div class="filter-options" id="catFilters">
+            <label class="filter-opt active" data-value="all">
+              <input type="radio" name="cat" value="all" checked hidden /> All Events
+              <span class="opt-count" id="cnt-all"></span>
+            </label>
+            <label class="filter-opt" data-value="college">
+              <input type="radio" name="cat" value="college" hidden /> 🎓 College
+              <span class="opt-count" id="cnt-college"></span>
+            </label>
+            <label class="filter-opt" data-value="corporate">
+              <input type="radio" name="cat" value="corporate" hidden /> 💼 Corporate
+              <span class="opt-count" id="cnt-corporate"></span>
+            </label>
+            <label class="filter-opt" data-value="concert">
+              <input type="radio" name="cat" value="concert" hidden /> 🎵 Concert
+              <span class="opt-count" id="cnt-concert"></span>
+            </label>
+            <label class="filter-opt" data-value="general">
+              <input type="radio" name="cat" value="general" hidden /> 🌟 General
+              <span class="opt-count" id="cnt-general"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <h4 class="filter-title">Price</h4>
+          <div class="filter-options" id="priceFilters">
+            <label class="filter-opt active" data-value="all">
+              <input type="radio" name="price" value="all" checked hidden /> All Prices
+            </label>
+            <label class="filter-opt" data-value="free">
+              <input type="radio" name="price" value="free" hidden /> Free Entry
+            </label>
+            <label class="filter-opt" data-value="paid">
+              <input type="radio" name="price" value="paid" hidden /> Paid
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-block">
+          <h4 class="filter-title">Sort By</h4>
+          <div class="filter-options" id="sortFilters">
+            <label class="filter-opt active" data-value="default">
+              <input type="radio" name="sort" value="default" checked hidden /> Default
+            </label>
+            <label class="filter-opt" data-value="name">
+              <input type="radio" name="sort" value="name" hidden /> Name A–Z
+            </label>
+            <label class="filter-opt" data-value="price-low">
+              <input type="radio" name="sort" value="price-low" hidden /> Price: Low–High
+            </label>
+          </div>
+        </div>
+
+        <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:1rem;" onclick="clearFilters()">Clear Filters</button>
+      </aside>
+
+      <!-- EVENTS LIST -->
+      <div class="events-main">
+        <div class="results-bar">
+          <span id="resultsCount">Showing all events</span>
+          <div class="view-toggle">
+            <button class="view-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grid view">⊞</button>
+            <button class="view-btn" id="listViewBtn" onclick="setView('list')" title="List view">☰</button>
+          </div>
+        </div>
+        <div class="events-grid" id="eventsContainer"></div>
+        <div class="no-results" id="noResults" style="display:none;">
+          <div class="nr-icon">🔍</div>
+          <h3>No events found</h3>
+          <p>Try different keywords or filters</p>
+          <button class="btn btn-primary" onclick="clearFilters()">Clear Filters</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">EventSpark</a>
+        <p>Your one-stop destination for discovering and managing all types of events across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Browse Events</a></li>
+          <li><a href="contact.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="events.html?cat=college">College Events</a></li>
+          <li><a href="events.html?cat=corporate">Corporate</a></li>
+          <li><a href="events.html?cat=concert">Concerts</a></li>
+          <li><a href="events.html?cat=general">General</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📧 hello@eventspark.in</a></li>
+          <li><a href="#">📞 +91 98765 43210</a></li>
+          <li><a href="#">📍 Nashik, Maharashtra</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>EventSpark</span>. Built with ❤️ as an Internship Project.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="script.js"></script>
+  <script src="events.js"></script>
+</body>
+</html>

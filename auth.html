@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Sign Up — EventSpark</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">EventSpark</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="event-detail.html">Details</a></li>
+      <li><a href="contact.html" class="nav-cta">Register</a></li>
+    </ul>
+    <div class="nav-right">
+      <div id="authArea"></div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- AUTH SECTION -->
+  <section class="auth-section">
+    <div class="auth-bg">
+      <div class="auth-orb auth-orb1"></div>
+      <div class="auth-orb auth-orb2"></div>
+      <div class="auth-orb auth-orb3"></div>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-card-header">
+        <div class="auth-logo">EventSpark</div>
+        <h2 id="authHeading">Welcome Back</h2>
+        <p id="authSubheading">Sign in to manage your events</p>
+      </div>
+
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Login</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- MESSAGE AREA -->
+      <div class="auth-message" id="authMessage"></div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form-panel active" id="panelLogin">
+        <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+            <span class="field-error" id="err-loginEmail"></span>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="password-toggle" onclick="togglePasswordVisibility('loginPassword', this)">👁️</button>
+            </div>
+            <span class="field-error" id="err-loginPassword"></span>
+          </div>
+          <div class="auth-forgot">
+            <a href="#" onclick="handleForgotPassword(event)">Forgot Password?</a>
+          </div>
+          <button type="submit" class="auth-submit" id="loginBtn">
+            Sign In →
+          </button>
+        </form>
+        <p class="auth-footer-text">
+          Don't have an account? <a onclick="switchAuthTab('signup')">Create one</a>
+        </p>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div class="auth-form-panel" id="panelSignup">
+        <form class="auth-form" id="signupForm" onsubmit="handleSignup(event)" novalidate>
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="Rahul Sharma" autocomplete="name" />
+            <span class="field-error" id="err-signupName"></span>
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" />
+            <span class="field-error" id="err-signupEmail"></span>
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="signupPassword" placeholder="Min. 6 characters" autocomplete="new-password" />
+              <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signupPassword', this)">👁️</button>
+            </div>
+            <span class="field-error" id="err-signupPassword"></span>
+          </div>
+          <div class="form-group">
+            <label for="signupConfirm">Confirm Password</label>
+            <div class="password-wrapper">
+              <input type="password" id="signupConfirm" placeholder="Re-enter password" autocomplete="new-password" />
+              <button type="button" class="password-toggle" onclick="togglePasswordVisibility('signupConfirm', this)">👁️</button>
+            </div>
+            <span class="field-error" id="err-signupConfirm"></span>
+          </div>
+          <button type="submit" class="auth-submit" id="signupBtn">
+            Create Account 🚀
+          </button>
+        </form>
+        <p class="auth-footer-text">
+          Already have an account? <a onclick="switchAuthTab('login')">Sign in</a>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">EventSpark</a>
+        <p>Your one-stop destination for discovering and managing all types of events across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Browse Events</a></li>
+          <li><a href="contact.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="events.html?cat=college">College Events</a></li>
+          <li><a href="events.html?cat=corporate">Corporate</a></li>
+          <li><a href="events.html?cat=concert">Concerts</a></li>
+          <li><a href="events.html?cat=general">General</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📧 hello@eventspark.in</a></li>
+          <li><a href="#">📞 +91 98765 43210</a></li>
+          <li><a href="#">📍 Nashik, Maharashtra</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>EventSpark</span>. Built with ❤️ as an Internship Project.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="script.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

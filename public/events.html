@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Events in India — EventSpark | Concerts, Tech Fests, Comedy & Nightlife</title>
+  <meta name="description" content="Explore and book verified tickets to live concerts, college tech fests, standup comedy, startup summits, and food fests across Mumbai, Bangalore, Pune, Delhi, Hyderabad, and Goa.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="stylesheet" href="css/style.css?v=6000">
+
+</head>
+<body>
+<script>(function(){try{var t=localStorage.getItem('eventspark_user_jwt'),p=JSON.parse(localStorage.getItem('eventspark_user_profile')||'null');if(t&&!p){var b=t.split('.')[1];p=JSON.parse(decodeURIComponent(escape(atob(b.replace(/-/g,'+').replace(/_/g,'/')))));}window.__eventSparkAuthName=(p&&p.name)||'';}catch(e){window.__eventSparkAuthName='';}})();</script>
+
+  <!-- Ambient Noise Overlay & Grid Lines -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true">
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+  </div>
+
+  <!-- Custom Cursor & Hover Preview -->
+  <div id="custom-cursor" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+
+  <div id="cursor-preview" aria-hidden="true">
+    <img id="cursor-preview-img" src="" alt="Event Preview">
+    <div id="cursor-preview-caption">
+      <span id="cursor-preview-badge" class="badge">CURATED</span>
+      <span id="cursor-preview-location" class="location">MUMBAI</span>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" role="status" aria-live="polite">
+    <div class="badge-pulse-dot"></div>
+    <span id="toast-message">Notification message</span>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-mark" aria-label="EventSpark Home">
+        <span class="brand-symbol">⚡</span>
+        <span class="brand-text">EventSpark</span>
+        <span class="brand-edition" style="color: var(--neon-lime);">INDIA</span>
+      </a>
+
+      <!-- Main Navigation -->
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-link nav-box homepage-nav-font">Home</a>
+        <a href="events.html" class="nav-link nav-box homepage-nav-font is-current">Explore Events</a>
+        <a href="contact.html" class="nav-link nav-box homepage-nav-font">Contact Us</a>
+        <button type="button" id="open-tickets-btn-main" class="nav-link nav-box nav-link-button homepage-nav-font">My Tickets</button>
+        <button type="button" id="sound-toggle-btn" class="nav-link nav-box sound-toggle-nav homepage-nav-font" aria-pressed="false" title="Toggle sound effects"><span class="sound-wave-icon" aria-hidden="true"><span class="sound-bar"></span><span class="sound-bar"></span><span class="sound-bar"></span><span class="sound-bar"></span></span><span class="sound-btn-text">SOUND OFF</span></button>
+        <button type="button" id="open-auth-btn" class="nav-link nav-box nav-auth-link homepage-nav-font">Sign Up / Log In</button>
+      </nav>
+      <div class="header-actions">
+        <button type="button" id="menu-toggle-btn" class="mobile-menu-toggle" aria-label="Open navigation menu" aria-controls="fullscreen-nav-menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+<script id="eventspark-sound-bootstrap">
+(function(){
+  try {
+    var PREF_KEY = 'eventspark_sound_enabled_v8';
+    // Sound is OFF by default for each new browser session/tab.
+    // It changes only after the user explicitly clicks the sound button.
+    var enabled = sessionStorage.getItem(PREF_KEY) === 'true';
+    var soundBtn = document.getElementById('sound-toggle-btn');
+    if (soundBtn) {
+      soundBtn.classList.toggle('active', enabled);
+      soundBtn.setAttribute('aria-pressed', String(enabled));
+      var soundText = soundBtn.querySelector('.sound-btn-text');
+      if (soundText) soundText.textContent = enabled ? 'SOUND ON' : 'SOUND OFF';
+    }
+    window.__eventSparkSoundEnabled = enabled;
+  } catch(e) {
+    var fallbackBtn = document.getElementById('sound-toggle-btn');
+    if (fallbackBtn) {
+      fallbackBtn.classList.remove('active');
+      fallbackBtn.setAttribute('aria-pressed', 'false');
+      var fallbackText = fallbackBtn.querySelector('.sound-btn-text');
+      if (fallbackText) fallbackText.textContent = 'SOUND OFF';
+    }
+    window.__eventSparkSoundEnabled = false;
+  }
+})();
+</script>
+
+<script>
+(function(){
+  try {
+    var token=localStorage.getItem('eventspark_user_jwt');
+    var profile=JSON.parse(localStorage.getItem('eventspark_user_profile')||'null');
+    var btn=document.getElementById('open-auth-btn');
+    if(btn){var name=(profile&&profile.name)||window.__eventSparkAuthName||''; if(token&&name) btn.textContent=String(name).toUpperCase();}
+  } catch(e) {}
+})();
+</script>
+
+
+  <!-- Fullscreen Navigation Menu Drawer -->
+  <div id="fullscreen-nav-menu" class="fullscreen-menu" aria-hidden="true">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div class="brand-mark">
+        <span class="brand-symbol">⚡</span>
+        <span class="brand-text">EventSpark</span>
+      </div>
+      <button id="menu-close-btn" class="modal-close-btn" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <ul class="menu-nav-links">
+      <li><a href="index.html" class="menu-nav-link"><span class="index">01</span><span>Home</span></a></li>
+      <li><a href="events.html" class="menu-nav-link" style="color: var(--neon-lime);"><span class="index">02</span><span>All Events Directory</span></a></li>
+      <li><a href="index.html#categories" class="menu-nav-link"><span class="index">03</span><span>Event Categories</span></a></li>
+      <li><a href="index.html#cities" class="menu-nav-link"><span class="index">04</span><span>Top Indian Cities</span></a></li>
+      <li><a href="index.html#organizer-cta" class="menu-nav-link"><span class="index">05</span><span>Host an Event</span></a></li>
+      <li><a href="admin.html" class="menu-nav-link"><span class="index">06</span><span>Admin Portal ↗</span></a></li>
+    </ul>
+
+    <div style="display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border-subtle); padding-top: 1.5rem;">
+      <span>EVENTSPARK INDIA DIRECTORY</span>
+      <span>PRESS [ESC] TO DISMISS</span>
+    </div>
+  </div>
+
+  <main>
+    <!-- Page Header Section -->
+    <section class="events-page-hero">
+      <div class="container">
+        <div style="margin-bottom: 0.75rem;">
+          <a href="index.html" class="font-mono text-lime" style="font-size: 0.78rem; text-decoration: none;">← BACK TO HOMEPAGE</a>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <div class="section-label">// LIVE INDIAN EVENT CANON</div>
+            <h1 class="events-page-title">EXPLORE ALL EVENTS</h1>
+            <p style="color: var(--text-secondary); max-width: 680px; font-size: 1rem; line-height: 1.6;">
+              Browse, filter, and book verified entry passes for premier concerts, college hackathons, standup comedy, startup conferences, and food festivals across India.
+            </p>
+          </div>
+          <div>
+            <span class="badge-tag badge-lime" id="events-total-badge" style="font-size: 0.85rem; padding: 6px 14px;">LOADING EVENTS...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Events Directory & Multi-Filter Section -->
+    <section class="event-index-section" style="padding-top: 0;">
+      <div class="container">
+        <!-- Filter & Search Toolbar -->
+        <div class="index-filter-bar">
+          <div class="filter-top-row">
+            <!-- Search Bar -->
+            <div class="search-input-group">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="text" id="event-search-input" class="search-input" placeholder="Search events, artists, colleges, cities (e.g. 'TechFest', 'Pune', 'Comedy')..." aria-label="Search events">
+              <kbd class="search-kbd-shortcut">/</kbd>
+            </div>
+
+            <!-- Controls Right -->
+            <div class="filter-controls-right">
+              <!-- Indian City Select Dropdown -->
+              <select id="city-filter-select" class="city-select-dropdown" aria-label="Filter by City">
+                <option value="all">ALL INDIA (CITIES)</option>
+                <option value="mumbai">MUMBAI</option>
+                <option value="pune">PUNE</option>
+                <option value="bangalore">BANGALORE</option>
+                <option value="delhi ncr">DELHI NCR</option>
+                <option value="hyderabad">HYDERABAD</option>
+                <option value="nashik">NASHIK</option>
+                <option value="goa">GOA</option>
+                <option value="ahmedabad">AHMEDABAD</option>
+                <option value="jaipur">JAIPUR</option>
+                <option value="kolkata">KOLKATA</option>
+                <option value="chennai">CHENNAI</option>
+                <option value="lucknow">LUCKNOW</option>
+                <option value="indore">INDORE</option>
+                <option value="surat">SURAT</option>
+                <option value="chandigarh">CHANDIGARH</option>
+                <option value="kochi">KOCHI</option>
+                <option value="nagpur">NAGPUR</option>
+                <option value="bhubaneswar">BHUBANESWAR</option>
+                <option value="thiruvananthapuram">THIRUVANANTHAPURAM</option>
+              </select>
+
+              <!-- Sorting Dropdown -->
+              <select id="sort-filter-select" class="events-sort-dropdown" aria-label="Sort events">
+                <option value="featured">Featured First</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+              </select>
+
+              <!-- View Mode Switcher -->
+              <div class="view-mode-toggle" role="group" aria-label="Change layout format">
+                <button id="view-mode-table" class="view-mode-btn active" title="Editorial Table View">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                </button>
+                <button id="view-mode-grid" class="view-mode-btn" title="Visual Cards Grid View">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="category-pills-row" class="category-pills-row" role="tablist">
+            <!-- Injected via JavaScript -->
+          </div>
+        </div>
+
+        <!-- 1. Editorial Index Table View -->
+        <div id="events-table-container" class="editorial-index-table">
+          <div class="table-header-row" aria-hidden="true">
+            <span>INDEX</span>
+            <span>DATE / TIME</span>
+            <span>EVENT & LINEUP</span>
+            <span>CITY / VENUE</span>
+            <span class="table-header-category">CATEGORY</span>
+            <span style="text-align: right;">PRICE / ACCESS</span>
+          </div>
+
+          <div id="events-table-body">
+            <!-- Populated via JavaScript -->
+          </div>
+        </div>
+
+        <!-- 2. Asymmetric Visual Cards Grid (Toggled) -->
+        <div id="events-grid-container" class="events-grid-container" style="display: none;">
+          <!-- Populated via JavaScript -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <div class="brand-mark">
+            <span class="brand-symbol">⚡</span>
+            <span class="brand-text">EventSpark</span>
+          </div>
+          <p class="footer-bio">
+            India's premier curated discovery and digital ticketing platform for music concerts, college tech fests, standup comedy, startup conferences, and food carnivals.
+          </p>
+          <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">
+            EST. 2026 // MUMBAI • PUNE • BANGALORE • DELHI • GOA
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">CATEGORIES</div>
+          <ul class="footer-links">
+            <li><a href="events.html?category=concert">Live Concerts & EDM</a></li>
+            <li><a href="events.html?category=college">College & Tech Fests</a></li>
+            <li><a href="events.html?category=concert">Standup Comedy</a></li>
+            <li><a href="events.html?category=corporate">Startup Conferences</a></li>
+            <li><a href="events.html?category=general">Food & Cultural Fests</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PLATFORM</div>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="events.html">All Events Directory</a></li>
+            <li><a href="#" id="footer-my-passes-link">My Passes & Wallet</a></li>
+            <li><a href="admin.html" style="color: var(--neon-lime);">Admin Portal ↗</a></li>
+            <li><a href="index.html#organizer-cta">Host Inquiries</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">POPULAR HUBS</div>
+          <div class="footer-timezones-list">
+            <div><span style="color: var(--neon-lime);">MUMBAI</span> // MAHARASHTRA</div>
+            <div><span style="color: var(--neon-lime);">PUNE</span> // MAHARASHTRA</div>
+            <div><span style="color: var(--neon-lime);">BANGALORE</span> // KARNATAKA</div>
+            <div><span style="color: var(--neon-lime);">DELHI NCR</span> // NORTH INDIA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <div>© 2026 EVENTSPARK INDIA. ALL RIGHTS RESERVED. CODE & SOUND REGISTERED.</div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+          <a href="admin.html" style="color: var(--text-muted); font-size: 0.72rem; text-decoration: none;">ADMIN LOGIN</a>
+          <span>TERMS OF ACCESS</span>
+          <span>PRIVACY PROTOCOL</span>
+          <button id="back-to-top-btn" class="back-to-top-btn">
+            <span>BACK TO TOP</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       MODALS & DRAWERS
+       ========================================================================= -->
+
+  <!-- 1. Event Dossier & Interactive Checkout Modal -->
+  <div id="event-dossier-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 960px;">
+      <button class="modal-close-btn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="dossier-hero-banner">
+        <img id="dossier-banner-img" src="" alt="Banner">
+        <div class="dossier-hero-overlay">
+          <div style="display: flex; gap: 10px; margin-bottom: 8px;">
+            <span id="dossier-badge" class="badge-tag badge-lime">FEATURED</span>
+            <span id="dossier-index" class="badge-tag">INDEX // 01</span>
+          </div>
+          <h2 id="dossier-title" class="font-display" style="font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.05;">EVENT TITLE</h2>
+        </div>
+      </div>
+
+      <div class="dossier-body">
+        <div class="dossier-grid-layout">
+          <div>
+            <div style="margin-bottom: 1.5rem;">
+              <h4 class="font-mono text-lime" style="font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 4px;">DATE & VENUE</h4>
+              <p id="dossier-date" class="font-mono" style="font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 2px;"></p>
+              <p id="dossier-venue" class="font-mono text-secondary" style="font-size: 0.8rem;"></p>
+            </div>
+
+            <div style="margin-bottom: 1.75rem;">
+              <h4 class="font-mono text-lime" style="font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 6px;">EVENT DETAILS</h4>
+              <p id="dossier-desc" style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6;"></p>
+            </div>
+
+            <div style="margin-bottom: 1.75rem;">
+              <h4 class="font-mono text-lime" style="font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 6px;">LINEUP & HEADLINERS</h4>
+              <div id="dossier-lineup" class="dossier-lineup-chips"></div>
+            </div>
+
+            <div>
+              <h4 class="font-mono text-lime" style="font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 6px;">TAGS</h4>
+              <div id="dossier-tags" style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ticket-simulator-box">
+              <div class="ticket-header-strip">
+                <div>
+                  <span class="ticket-brand">⚡ EVENTSPARK PASS</span>
+                  <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-muted);">AUTHENTICATED ENTRY TICKET</div>
+                </div>
+                <span class="badge-tag badge-lime">VERIFIED</span>
+              </div>
+
+              <form id="checkout-booking-form">
+                <div class="font-mono" style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 8px;">SELECT TICKET TIER:</div>
+                <div id="ticket-tiers-container" class="ticket-type-selector"></div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                  <span class="font-mono" style="font-size: 0.75rem; color: var(--text-secondary);">TICKET QUANTITY:</span>
+                  <div class="qty-selector">
+                    <button type="button" class="qty-btn" id="ticket-qty-minus">−</button>
+                    <span class="qty-value" id="ticket-qty-val">1</span>
+                    <button type="button" class="qty-btn" id="ticket-qty-plus">+</button>
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                  <div>
+                    <label class="form-label" for="checkout-first-name">FIRST NAME</label>
+                    <input type="text" id="checkout-first-name" class="form-input" autocomplete="off" placeholder="Rohan" required>
+                  </div>
+                  <div>
+                    <label class="form-label" for="checkout-last-name">LAST NAME</label>
+                    <input type="text" id="checkout-last-name" class="form-input" autocomplete="off" placeholder="Sharma" required>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 10px;">
+                  <label class="form-label" for="checkout-email">EMAIL ADDRESS FOR TICKET DELIVERY</label>
+                  <input type="email" id="checkout-email" class="form-input" autocomplete="off" placeholder="rohan@example.com" required>
+                </div>
+                <div style="margin-bottom: 14px;">
+                  <label class="form-label" for="checkout-phone">PHONE NUMBER</label>
+                  <input type="tel" id="checkout-phone" class="form-input" autocomplete="off" placeholder="+91 98765 43210">
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; background: #08080a; padding: 12px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 16px;">
+                  <div>
+                    <span class="font-mono" style="font-size: 0.68rem; color: var(--text-muted); display: block;">TOTAL PAYABLE</span>
+                    <span class="font-mono" style="font-size: 0.75rem; color: #aaa;" id="checkout-tier-label">General Pass (1x)</span>
+                  </div>
+                  <span class="font-title" id="checkout-total-price" style="font-size: 1.3rem; font-weight: 700; color: var(--neon-lime);">₹ 0</span>
+                </div>
+
+                <button type="submit" id="proceed-checkout-btn" class="btn btn-primary" style="width: 100%; padding: 14px;">
+                  <span>PROCEED TO SECURE CHECKOUT</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Confirmed Holographic Pass Modal -->
+  <div id="pass-confirmed-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 520px; padding: 0; overflow: hidden;">
+      <button class="modal-close-btn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="confirmed-pass-box">
+        <div class="badge-tag badge-lime" style="margin-bottom: 0.5rem;">AUTHENTICATED ENTRY PASS</div>
+        <h2 class="font-title" style="font-size: 1.6rem; color: #fff; margin-bottom: 4px;">TICKET CONFIRMED 🎉</h2>
+        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;" id="confirmed-event-name">Event Title</p>
+
+        <div class="confirmed-pass-qr-frame">
+          <img id="confirmed-qr-img" src="" alt="Ticket QR Code">
+        </div>
+
+        <div style="background: #15151c; border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 1.5rem; text-align: left; font-size: 0.82rem;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span style="color: var(--text-muted);">PASS CODE:</span>
+            <strong class="font-mono text-lime" id="confirmed-ticket-code">ESP-XXXX-XXXX</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span style="color: var(--text-muted);">PASS HOLDER:</span>
+            <strong style="color: #fff;" id="confirmed-holder-name">Rohan Sharma</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+            <span style="color: var(--text-muted);">ACCESS TIER:</span>
+            <strong style="color: #fff;" id="confirmed-tier-name">General Admission</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: var(--text-muted);">PASSES / SEATS:</span>
+            <strong style="color: #fff;" id="confirmed-ticket-count">1 Pass</strong>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;">
+          <button id="print-pass-btn" class="btn btn-outline" style="flex: 1; padding: 12px; font-size: 0.8rem;">
+            <span>PRINT / SAVE PASS</span>
+          </button>
+          <button class="btn btn-primary modal-close-btn-trigger" style="flex: 1; padding: 12px; font-size: 0.8rem;">
+            <span>DONE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Ticket Details Modal -->
+  <div id="ticket-detail-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog ticket-detail-dialog">
+      <button class="modal-close-btn" aria-label="Close ticket details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div class="ticket-detail-box">
+        <div class="section-label">// TICKET DETAILS</div>
+        <h2 class="font-title" id="ticket-detail-title" style="font-size:1.7rem;margin:8px 0 4px;color:#fff;">EVENT</h2>
+        <p id="ticket-detail-subtitle" style="color:var(--text-secondary);font-size:.85rem;"></p>
+        <div class="ticket-detail-grid">
+          <div class="ticket-detail-section">
+            <div class="section-label" style="margin-bottom:8px;">// EVENT INFORMATION</div>
+            <div class="ticket-detail-row"><span class="ticket-detail-label">DATE / TIME</span><span class="ticket-detail-value" id="ticket-detail-date"></span></div>
+            <div class="ticket-detail-row"><span class="ticket-detail-label">CITY / VENUE</span><span class="ticket-detail-value" id="ticket-detail-venue"></span></div>
+            <div class="ticket-detail-row"><span class="ticket-detail-label">CATEGORY</span><span class="ticket-detail-value" id="ticket-detail-category"></span></div>
+            <div class="ticket-detail-row ticket-detail-description-row"><span class="ticket-detail-label">DESCRIPTION</span><span class="ticket-detail-value" id="ticket-detail-description"></span></div>
+          </div>
+          <div class="ticket-detail-section">
+            <div class="ticket-detail-qr"><img id="ticket-detail-qr" src="" alt="Ticket QR Code"></div>
+            <div class="ticket-detail-row"><span class="ticket-detail-label">TICKET CODE</span><span class="ticket-detail-value" id="ticket-detail-code"></span></div>
+            <div class="ticket-detail-row"><span class="ticket-detail-label">HOLDER</span><span class="ticket-detail-value" id="ticket-detail-holder"></span></div>
+            <div class="ticket-detail-row"><span class="ticket-detail-label">TIER</span><span class="ticket-detail-value" id="ticket-detail-tier"></span></div>
+            <div class="ticket-detail-row"><span class="ticket-detail-label">PASSES</span><span class="ticket-detail-value" id="ticket-detail-count"></span></div>
+            <div class="ticket-detail-row"><span class="ticket-detail-label">STATUS</span><span class="ticket-detail-value" id="ticket-detail-status"></span></div>
+          </div>
+        </div>
+        <div class="ticket-detail-actions">
+          <button type="button" id="ticket-detail-print" class="btn btn-primary" style="flex:1;padding:12px;">PRINT / SAVE TICKET</button>
+          <button type="button" class="btn btn-outline modal-close-btn-trigger" style="flex:1;padding:12px;">CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. User Drawer: My Passes & Sign In -->
+  <div id="user-drawer-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog user-auth-modal-dialog">
+      <button class="modal-close-btn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div id="pane-my-passes">
+        <div id="user-passes-list">
+<div class="tickets-login-state" role="status" aria-live="polite">
+  <div class="tickets-login-icon" aria-hidden="true">🔐</div>
+  <h4>LOG IN TO VIEW YOUR TICKETS</h4>
+  <p>Your booked passes are only available after you sign in.</p>
+</div>
+</div>
+      </div>
+
+      <div id="pane-auth" style="display: none;">
+        <div style="margin-bottom: 1.5rem;">
+          <h3 class="font-title" id="auth-mode-title" style="font-size: 1.3rem; margin-bottom: 14px;">LOG IN TO EVENTSPARK</h3>
+          <div class="auth-mode-options" role="tablist" aria-label="Account access">
+            <button type="button" id="auth-login-mode" class="auth-mode-option active">LOG IN</button>
+            <button type="button" id="auth-signup-mode" class="auth-mode-option">SIGN UP</button>
+          </div>
+        </div>
+
+        <form id="user-auth-form" autocomplete="off">
+          <div id="auth-name-group" style="margin-bottom: 12px; display: none;">
+            <label class="form-label" for="user-reg-name">FULL NAME</label>
+            <input type="text" id="user-reg-name" class="form-input" autocomplete="off" placeholder="Rohan Sharma">
+          </div>
+          <div style="margin-bottom: 12px;">
+            <label class="form-label" for="user-auth-email">EMAIL ADDRESS</label>
+            <input type="email" id="user-auth-email" class="form-input" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" placeholder="rohan@example.com" required>
+          </div>
+          <div style="margin-bottom: 1.5rem;">
+            <label class="form-label" for="user-auth-password">PASSWORD</label>
+            <div class="password-field-wrap"><input type="password" id="user-auth-password" class="form-input" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" placeholder="••••••••••••" required><button type="button" class="password-toggle" data-target="user-auth-password" aria-label="Show password">SHOW</button></div>
+          </div>
+          <button type="submit" id="user-auth-submit-btn" class="btn btn-primary" style="width: 100%; padding: 14px;">
+            <span>SIGN IN</span>
+          </button>
+        </form>
+
+        <div id="auth-logged-in-box" style="display: none;">
+          <div class="account-profile-card">
+            <div class="section-label">// YOUR PROFILE</div>
+            <div class="account-profile-name" id="logged-user-name"></div>
+            <div class="account-profile-email" id="logged-user-email"></div>
+            <button id="user-logout-btn" class="btn btn-outline" style="padding: 9px 18px; color: #ff5555; border-color: rgba(255,85,85,0.4);">LOG OUT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Host Event Submission Modal -->
+  <div id="host-submission-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-dialog" style="max-width: 680px; padding: 3rem;">
+      <button class="modal-close-btn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="badge-tag badge-lime" style="margin-bottom: 1rem;">ORGANIZER APPLICATION</div>
+      <h2 class="font-display" style="font-size: 2.2rem; text-transform: uppercase; margin-bottom: 0.5rem;">HOST YOUR EVENT</h2>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 2rem;">
+        Publish your concert, college fest, comedy show, or tech conference on EventSpark India.
+      </p>
+
+      <form id="host-event-form">
+        <div class="host-form-grid">
+          <div>
+            <label class="form-label" for="host-name">ORGANIZER / COMPANY NAME</label>
+            <input type="text" id="host-name" class="form-input" placeholder="e.g. Pune Tech Collective" required>
+          </div>
+          <div>
+            <label class="form-label" for="host-email">CONTACT EMAIL</label>
+            <input type="email" id="host-email" class="form-input" placeholder="organizer@domain.com" required>
+          </div>
+          <div class="form-group-full">
+            <label class="form-label" for="event-title-input">EVENT TITLE</label>
+            <input type="text" id="event-title-input" class="form-input" placeholder="e.g. Pune Electronic Festival 2026" required>
+          </div>
+          <div>
+            <label class="form-label" for="event-city-input">CITY</label>
+            <select id="event-city-input" class="form-select">
+              <option>Mumbai</option>
+              <option>Pune</option>
+              <option>Bangalore</option>
+              <option>Delhi</option>
+              <option>Hyderabad</option>
+              <option>Nashik</option>
+              <option>Goa</option>
+              <option>Other Indian City</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label" for="event-discipline">CATEGORY</label>
+            <select id="event-discipline" class="form-select">
+              <option value="concert">Concerts & Live Music</option>
+              <option value="college">College & Tech Fests</option>
+              <option value="corporate">Conferences & Startups</option>
+              <option value="general">Food & Nightlife</option>
+            </select>
+          </div>
+          <div class="form-group-full">
+            <label class="form-label" for="event-venue-input">VENUE & EVENT DETAILS</label>
+            <textarea id="event-venue-input" class="form-textarea" rows="3" placeholder="Describe the venue, date, timings, artists and expected attendees..." required></textarea>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 14px;">
+          <button type="button" class="btn btn-outline modal-close-btn-trigger">CANCEL</button>
+          <button type="submit" class="btn btn-primary">SUBMIT EVENT FOR REVIEW</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/events-page.js?v=6000-ui"></script>
+
+
+<script>
+(function(){
+  const open=document.getElementById('menu-toggle-btn');
+  const close=document.getElementById('menu-close-btn');
+  const menu=document.getElementById('fullscreen-nav-menu');
+  if(open&&menu){open.addEventListener('click',()=>{menu.classList.add('active');menu.setAttribute('aria-hidden','false');open.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';});}
+  if(close&&menu){close.addEventListener('click',()=>{menu.classList.remove('active');menu.setAttribute('aria-hidden','true');open?.setAttribute('aria-expanded','false');document.body.style.overflow='';});}
+  menu?.querySelectorAll('.menu-nav-link').forEach(link=>link.addEventListener('click',()=>{menu.classList.remove('active');menu.setAttribute('aria-hidden','true');open?.setAttribute('aria-expanded','false');document.body.style.overflow='';}));
+})();
+</script>
+</body>
+</html>

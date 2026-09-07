@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventSpark Admin Portal — Curatorial Management & Check-In Desk</title>
+  <meta name="theme-color" content="#08080a">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+  <style>
+    /* Admin specific sleek styling */
+    .admin-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 6rem;
+    }
+    .admin-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 2rem;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--bg-surface);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+    .admin-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .admin-tab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface-hover);
+    }
+    .admin-tab-btn.active {
+      background: var(--neon-lime);
+      color: var(--text-inverse);
+      font-weight: 700;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--neon-lime);
+    }
+    .kpi-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-family: var(--font-title);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .admin-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .admin-table th {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-medium);
+      background: rgba(255,255,255,0.02);
+    }
+    .admin-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .admin-table tr:hover td {
+      background: rgba(255,255,255,0.02);
+      color: var(--text-primary);
+    }
+    .admin-login-box {
+      max-width: 440px;
+      margin: 6rem auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+    .scanner-box {
+      background: #08080a;
+      border: 2px dashed var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .scanner-input-large {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      text-align: center;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--bg-surface);
+      border: 2px solid var(--border-subtle);
+      color: var(--neon-lime);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      width: 100%;
+      max-width: 500px;
+      margin: 1.5rem auto;
+      outline: none;
+      display: block;
+    }
+    .scanner-input-large:focus {
+      border-color: var(--neon-lime);
+      box-shadow: 0 0 20px var(--neon-lime-glow);
+    }
+    .scan-status-banner {
+      padding: 1.5rem;
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      margin-top: 1.5rem;
+      display: none;
+    }
+    .scan-status-banner.success {
+      display: block;
+      background: rgba(204, 255, 0, 0.15);
+      border: 1px solid var(--neon-lime);
+      color: var(--neon-lime);
+    }
+    .scan-status-banner.warning {
+      display: block;
+      background: rgba(255, 170, 0, 0.15);
+      border: 1px solid #ffaa00;
+      color: #ffaa00;
+    }
+    .scan-status-banner.danger {
+      display: block;
+      background: rgba(255, 60, 60, 0.15);
+      border: 1px solid #ff3c3c;
+      color: #ff3c3c;
+    }
+
+    @media (max-width: 700px) {
+      .admin-container { padding: 1rem 12px 4rem; }
+      .admin-nav-bar { align-items:flex-start; flex-direction:column; gap:12px; padding:1rem 0; }
+      .admin-nav-bar > div:last-child { width:100%; flex-wrap:wrap; }
+      .admin-nav-bar .brand-text { font-size:.95rem; }
+      .admin-tabs { width:100%; overflow-x:auto; flex-wrap:nowrap; scrollbar-width:none; }
+      .admin-tabs::-webkit-scrollbar { display:none; }
+      .admin-tab-btn { flex:0 0 auto; min-height:44px; padding:9px 12px; font-size:.68rem; }
+      .kpi-grid { grid-template-columns:1fr 1fr; gap:10px; }
+      .kpi-card { padding:1rem; }
+      .kpi-value { font-size:1.45rem; }
+      .admin-card { padding:1rem; margin-bottom:1rem; }
+      .admin-card h2, .admin-card h3 { font-size:1.25rem !important; }
+      .admin-table-wrap { margin:0 -1rem; width:calc(100% + 2rem); }
+      .admin-table { min-width:720px; font-size:.76rem; }
+      .admin-table th, .admin-table td { padding:10px 11px; white-space:nowrap; }
+      .scanner-box { padding:1.5rem 1rem; }
+      .scanner-input-large { font-size:1rem; letter-spacing:.08em; padding:14px 10px; }
+      .admin-login-box { margin:2rem auto; padding:2rem 1.1rem; }
+      #admin-dashboard-section .btn { min-height:44px; }
+      #admin-create-event-modal .modal-dialog { padding:1.25rem !important; }
+      #admin-create-event-form .host-form-grid { gap:10px; }
+      #admin-create-event-form .form-input, #admin-create-event-form .form-textarea, #admin-create-event-form .form-select { font-size:16px; }
+    }
+    @media (max-width: 420px) {
+      .kpi-grid { grid-template-columns:1fr; }
+      .admin-nav-bar > div:last-child { flex-direction:column; align-items:stretch !important; }
+      .admin-nav-bar > div:last-child > * { width:100%; justify-content:center; }
+    }
+  </style>
+<style>
+.host-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border-medium);border:1px solid var(--border-medium)}
+.host-detail-grid section{background:rgba(255,255,255,.03);padding:1.1rem}.host-detail-grid h4{font:700 .7rem var(--font-mono);letter-spacing:.08em;color:var(--neon-lime);margin:0 0 .6rem}.host-detail-grid p{font-size:.84rem;line-height:1.6;color:var(--text-secondary);white-space:pre-line;margin:0}
+@media(max-width:700px){.host-detail-grid{grid-template-columns:1fr}}
+</style>
+<style id="admin-responsive-redesign">
+/* =========================================================
+   EventSpark Admin — responsive command-center redesign
+   Visual/admin layout only. Audio controls and behavior untouched.
+   ========================================================= */
+#admin-dashboard-section {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(204,255,0,.07), transparent 28%),
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,.035), transparent 24%);
+}
+#admin-dashboard-section .admin-container,
+.admin-container {
+  max-width: 1480px;
+}
+.admin-nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin: 0 -1.5rem 1.5rem;
+  padding: 1rem 1.5rem;
+  background: rgba(8,8,10,.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.admin-nav-bar .brand-mark { gap: .65rem; }
+.admin-nav-bar .brand-text { letter-spacing: -.02em; }
+.admin-tabs {
+  position: sticky;
+  top: 76px;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0,1fr));
+  gap: 6px;
+  padding: 6px;
+  margin-bottom: 1.5rem;
+  border-radius: 16px;
+  background: rgba(20,20,23,.82);
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 14px 40px rgba(0,0,0,.22);
+}
+.admin-tab-btn {
+  min-height: 42px;
+  justify-content: center;
+  border-radius: 11px;
+  font-size: .7rem;
+  letter-spacing: .02em;
+}
+.admin-tab-btn.active { box-shadow: 0 0 0 1px rgba(204,255,0,.18), 0 8px 20px rgba(204,255,0,.08); }
+.kpi-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin-bottom: 1.5rem; }
+.kpi-card {
+  min-height: 118px;
+  padding: 1.15rem 1.2rem;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+  border-color: rgba(255,255,255,.08);
+}
+.kpi-card::before { width: 3px; }
+.kpi-value { font-size: 2rem; }
+.admin-card {
+  border-radius: 18px;
+  padding: 1.35rem;
+  margin-bottom: 1.2rem;
+  background: rgba(20,20,23,.76);
+  border-color: rgba(255,255,255,.08);
+  box-shadow: 0 18px 50px rgba(0,0,0,.16);
+}
+.admin-card .section-header-editorial {
+  align-items: center;
+  gap: 1rem;
+}
+.admin-table-wrap { border-radius: 12px; }
+.admin-table { min-width: 860px; }
+.admin-table th { padding: 11px 13px; }
+.admin-table td { padding: 12px 13px; }
+.scanner-box {
+  border-style: solid;
+  border-color: rgba(204,255,0,.18);
+  background: linear-gradient(145deg, rgba(204,255,0,.035), rgba(255,255,255,.015));
+}
+.admin-login-box {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(25,25,28,.96), rgba(12,12,14,.96));
+  border-color: rgba(204,255,0,.16);
+}
+.admin-login-box::before {
+  content:"";
+  position:absolute; inset:0 0 auto 0; height:3px;
+  background:var(--neon-lime);
+  opacity:.9;
+}
+
+/* Mobile becomes an admin app rather than a squeezed desktop dashboard. */
+@media (max-width: 900px) {
+  .admin-container { padding: 0 14px 4rem; }
+  .admin-nav-bar {
+    position: relative;
+    top: auto;
+    margin: 0 -14px 12px;
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .admin-nav-bar > div:first-child { width:100%; }
+  .admin-nav-bar > div:last-child {
+    width:100%;
+    display:grid !important;
+    grid-template-columns:1fr 1fr;
+    gap:8px !important;
+    align-items:stretch !important;
+  }
+  .admin-nav-bar > div:last-child > * { width:100% !important; min-height:42px; }
+  .admin-tabs {
+    position: relative;
+    top:auto;
+    display:flex;
+    overflow-x:auto;
+    margin: 0 0 14px;
+    padding:5px;
+    border-radius:13px;
+    scrollbar-width:none;
+  }
+  .admin-tabs::-webkit-scrollbar { display:none; }
+  .admin-tab-btn { flex:0 0 auto; min-width:112px; min-height:42px; }
+  .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .kpi-card { min-height:104px; padding:1rem; }
+  .kpi-value { font-size:1.55rem; }
+  .admin-card { padding:1rem; border-radius:15px; }
+  .admin-card .section-header-editorial { flex-direction:column; align-items:stretch; margin-bottom:1rem !important; }
+  .admin-card .section-header-editorial > * { width:100%; }
+  .admin-card .section-header-editorial > div:last-child,
+  .admin-card .section-header-editorial > div:first-child + div { width:100%; }
+  .admin-card .section-header-editorial .search-input { width:100% !important; }
+  .admin-card .section-header-editorial button { width:100%; min-height:44px; }
+  .scanner-box { padding:1.25rem .9rem; }
+
+  /* Data tables become stacked information cards. JS adds data-labels. */
+  .admin-table-wrap { overflow:visible; margin:0; width:100%; }
+  .admin-table { min-width:0; width:100%; border-collapse:separate; border-spacing:0 9px; font-size:.8rem; }
+  .admin-table thead { display:none; }
+  .admin-table tbody { display:grid; gap:9px; }
+  .admin-table tbody tr {
+    display:block;
+    padding:8px 12px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:13px;
+    background:rgba(255,255,255,.025);
+  }
+  .admin-table tbody td {
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:14px;
+    width:100%;
+    box-sizing:border-box;
+    padding:9px 0;
+    border-bottom:1px solid rgba(255,255,255,.055);
+    white-space:normal;
+    text-align:right;
+    overflow-wrap:anywhere;
+  }
+  .admin-table tbody td:last-child { border-bottom:0; }
+  .admin-table tbody td::before {
+    content:attr(data-label);
+    flex:0 0 38%;
+    text-align:left;
+    color:var(--text-muted);
+    font:700 .61rem var(--font-mono);
+    letter-spacing:.06em;
+  }
+  .admin-table tbody td[colspan] { display:block; text-align:center; }
+  .admin-table tbody td[colspan]::before { display:none; }
+  .admin-table tbody td .btn { min-height:38px; }
+  .host-detail-grid { grid-template-columns:1fr; }
+
+  #admin-create-event-modal .modal-dialog {
+    width:calc(100vw - 20px) !important;
+    max-width:none !important;
+    max-height:92vh;
+    overflow:auto;
+    padding:1rem !important;
+    border-radius:18px !important;
+  }
+  #admin-create-event-form .host-form-grid { grid-template-columns:1fr !important; }
+  #admin-create-event-form .form-group-full { grid-column:1 !important; }
+}
+@media (max-width: 520px) {
+  .admin-login-box { margin:1rem auto; padding:1.7rem 1rem; border-radius:16px; }
+  .admin-login-box h2 { font-size:1.25rem !important; }
+  .kpi-grid { grid-template-columns:1fr 1fr; }
+  .kpi-title { font-size:.62rem; }
+  .kpi-value { font-size:1.35rem; }
+  .admin-nav-bar .brand-text { font-size:.9rem; }
+  .admin-nav-bar > div:last-child { grid-template-columns:1fr 1fr; }
+  .admin-tabs .admin-tab-btn { min-width:104px; font-size:.62rem; }
+  .admin-card h3 { font-size:1.08rem !important; line-height:1.15; }
+  .section-label { font-size:.62rem; }
+  .scanner-input-large { font-size:.9rem; }
+}
+@media (max-width: 360px) {
+  .admin-container { padding-left:10px; padding-right:10px; }
+  .admin-nav-bar { margin-left:-10px; margin-right:-10px; padding-left:10px; padding-right:10px; }
+  .kpi-grid { grid-template-columns:1fr; }
+  .admin-nav-bar > div:last-child { grid-template-columns:1fr; }
+}
+</style>
+<script>
+/* Add accessible mobile table labels without changing admin data or behavior. */
+document.addEventListener('DOMContentLoaded', () => {
+  const labelTables = () => {
+    document.querySelectorAll('.admin-table').forEach(table => {
+      const headers = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+      table.querySelectorAll('tbody tr').forEach(row => {
+        [...row.children].forEach((cell, i) => {
+          if (cell.tagName === 'TD' && !cell.hasAttribute('colspan') && headers[i]) cell.setAttribute('data-label', headers[i]);
+        });
+      });
+    });
+  };
+  labelTables();
+  const observer = new MutationObserver(labelTables);
+  document.querySelectorAll('.admin-table tbody').forEach(tbody => observer.observe(tbody, {childList:true, subtree:true}));
+});
+</script>
+
+
+<style id="admin-canon-and-nav-fix">
+/* Admin top navigation stays one line at every viewport. On very narrow screens it scrolls horizontally instead of wrapping. */
+.admin-nav-bar {
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 12px;
+}
+.admin-nav-bar::-webkit-scrollbar { display:none; }
+.admin-nav-bar > div:first-child { flex: 0 0 auto; min-width: max-content; }
+.admin-nav-bar > div:last-child { flex: 0 0 auto !important; display:flex !important; flex-wrap:nowrap !important; width:auto !important; min-width:max-content; }
+.admin-nav-bar > div:last-child > * { flex:0 0 auto !important; width:auto !important; }
+
+.admin-event-list { display:grid; gap:10px; }
+.admin-event-item {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  padding:15px 17px; border:1px solid rgba(255,255,255,.08);
+  border-radius:14px; background:rgba(255,255,255,.025); cursor:pointer;
+  transition:transform .18s ease, border-color .18s ease, background .18s ease;
+  text-align:left; width:100%; color:inherit;
+}
+.admin-event-item:hover { transform:translateY(-1px); border-color:rgba(204,255,0,.3); background:rgba(204,255,0,.035); }
+.admin-event-item-main { min-width:0; }
+.admin-event-item-title { display:block; font-family:var(--font-title); font-size:1rem; color:var(--text-primary); overflow-wrap:anywhere; }
+.admin-event-item-meta { display:flex; flex-wrap:wrap; gap:7px; margin-top:7px; align-items:center; }
+.admin-event-item-arrow { flex:0 0 34px; width:34px; height:34px; border:1px solid rgba(255,255,255,.1); border-radius:50%; display:grid; place-items:center; color:var(--neon-lime); font-size:1rem; }
+.admin-event-empty { padding:2rem; text-align:center; color:var(--text-muted); border:1px dashed rgba(255,255,255,.1); border-radius:14px; }
+.admin-event-details-dialog { max-width:900px !important; width:min(900px, calc(100vw - 32px)); padding:2rem !important; max-height:90vh; overflow:auto; }
+.admin-event-details-hero { padding-right:2rem; margin-bottom:1.3rem; }
+.admin-event-details-title { font-family:var(--font-title); font-size:clamp(1.7rem,4vw,2.5rem); line-height:1.02; margin:.35rem 0 .7rem; overflow-wrap:anywhere; }
+.admin-event-details-meta { display:flex; flex-wrap:wrap; gap:7px; }
+.admin-event-details-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.08); }
+.admin-event-detail-block { background:rgba(255,255,255,.025); padding:14px; min-width:0; }
+.admin-event-detail-block.full { grid-column:1/-1; }
+.admin-event-detail-label { font:700 .62rem var(--font-mono); letter-spacing:.08em; color:var(--neon-lime); margin-bottom:7px; }
+.admin-event-detail-value { color:var(--text-secondary); font-size:.86rem; line-height:1.6; white-space:pre-line; overflow-wrap:anywhere; }
+.admin-event-detail-value a { color:var(--neon-lime); overflow-wrap:anywhere; }
+.admin-event-details-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; padding-top:15px; border-top:1px solid rgba(255,255,255,.08); }
+@media (max-width:700px){
+  .admin-nav-bar { margin-left:-14px !important; margin-right:-14px !important; padding-left:14px !important; padding-right:14px !important; }
+  .admin-nav-bar .brand-edition { display:none; }
+  .admin-nav-bar .brand-text { font-size:.88rem; }
+  .admin-nav-bar > div:last-child { gap:7px !important; }
+  .admin-nav-bar > div:last-child .badge-tag { font-size:.56rem !important; }
+  .admin-nav-bar > div:last-child .btn { min-height:36px !important; padding:7px 9px !important; font-size:.62rem !important; }
+  .admin-event-item { padding:13px 14px; gap:10px; }
+  .admin-event-item-title { font-size:.92rem; }
+  .admin-event-details-dialog { width:calc(100vw - 18px); padding:1rem !important; border-radius:16px !important; }
+  .admin-event-details-grid { grid-template-columns:1fr; }
+  .admin-event-detail-block.full { grid-column:auto; }
+  .admin-event-details-actions { flex-direction:column; }
+  .admin-event-details-actions .btn { width:100%; min-height:44px; }
+}
+@media (max-width:390px){
+  .admin-nav-bar { gap:8px; }
+  .admin-nav-bar .brand-text { font-size:.8rem; }
+}
+</style>
+
+</head>
+<body>
+
+  <!-- Custom Cursor & Grid Lines -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true">
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+    <div class="grid-line"></div>
+  </div>
+  <div id="custom-cursor" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-notification" role="status" aria-live="polite">
+    <div class="badge-pulse-dot"></div>
+    <span id="toast-message">Notification message</span>
+  </div>
+
+  <!-- 1. Admin Login View -->
+  <div id="admin-login-section" class="container">
+    <div class="admin-login-box">
+      <div class="brand-mark" style="justify-content: center; margin-bottom: 1.5rem;">
+        <span class="brand-symbol">⚡</span>
+        <span class="brand-text">EventSpark</span>
+      </div>
+      <div class="badge-tag badge-lime" style="margin-bottom: 1rem;">CURATORIAL DESK</div>
+      <h2 class="font-title" style="font-size: 1.6rem; margin-bottom: 0.5rem;">ADMIN AUTHENTICATION</h2>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 2rem;">
+        Restricted entrance for curatorial board and turnstile door operators.
+      </p>
+
+      <form id="admin-login-form">
+        <div style="margin-bottom: 1.25rem; text-align: left;">
+          <label class="form-label" for="admin-user-input">ADMIN USERNAME</label>
+          <input type="text" id="admin-user-input" class="form-input" placeholder="admin" required autofocus>
+        </div>
+        <div style="margin-bottom: 1.75rem; text-align: left;">
+          <label class="form-label" for="admin-pass-input">ENCRYPTED KEYCODE</label>
+          <div class="password-field-wrap"><input type="password" id="admin-pass-input" class="form-input" placeholder="••••••••••••" required><button type="button" class="password-toggle" data-target="admin-pass-input" aria-label="Show password">SHOW</button></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 14px;">
+          <span>SIGN IN TO PORTAL</span>
+        </button>
+      </form>
+      <div style="margin-top: 1.5rem;">
+        <a href="index.html" class="font-mono" style="font-size: 0.75rem; color: var(--text-muted); text-decoration: none;">← RETURN TO PUBLIC INDEX</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Admin Dashboard View (Shown after authentication) -->
+  <div id="admin-dashboard-section" class="admin-container" style="display: none;">
+    <!-- Top Bar -->
+    <header class="admin-nav-bar">
+      <div>
+        <a href="index.html" class="brand-mark" style="text-decoration: none;">
+          <span class="brand-symbol">⚡</span>
+          <span class="brand-text">EventSpark</span>
+          <span class="brand-edition" style="color: var(--neon-lime);">ADMIN CONTROL</span>
+        </a>
+      </div>
+      <div style="display: flex; gap: 12px; align-items: center;">
+        <span class="badge-tag badge-lime" id="logged-admin-badge">ADMIN: OPERATOR</span>
+        <a href="index.html" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.72rem;">LIVE SITE</a>
+        <button id="admin-logout-btn" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.72rem; color: #ff5555; border-color: rgba(255,85,85,0.3);">LOGOUT</button>
+      </div>
+    </header>
+<script id="eventspark-sound-bootstrap">
+(function(){
+  try {
+    var PREF_KEY = 'eventspark_sound_enabled_v8';
+    // Sound is OFF by default for each new browser session/tab.
+    // It changes only after the user explicitly clicks the sound button.
+    var enabled = sessionStorage.getItem(PREF_KEY) === 'true';
+    var soundBtn = document.getElementById('sound-toggle-btn');
+    if (soundBtn) {
+      soundBtn.classList.toggle('active', enabled);
+      soundBtn.setAttribute('aria-pressed', String(enabled));
+      var soundText = soundBtn.querySelector('.sound-btn-text');
+      if (soundText) soundText.textContent = enabled ? 'SOUND ON' : 'SOUND OFF';
+    }
+    window.__eventSparkSoundEnabled = enabled;
+  } catch(e) {
+    var fallbackBtn = document.getElementById('sound-toggle-btn');
+    if (fallbackBtn) {
+      fallbackBtn.classList.remove('active');
+      fallbackBtn.setAttribute('aria-pressed', 'false');
+      var fallbackText = fallbackBtn.querySelector('.sound-btn-text');
+      if (fallbackText) fallbackText.textContent = 'SOUND OFF';
+    }
+    window.__eventSparkSoundEnabled = false;
+  }
+})();
+</script>
+
+<script>
+(function(){
+  try {
+    var enabled = sessionStorage.getItem('eventspark_sound_enabled_v8') === 'true';
+    var soundBtn = document.getElementById('sound-toggle-btn');
+    if (soundBtn) {
+      soundBtn.classList.toggle('active', enabled);
+      soundBtn.setAttribute('aria-pressed', String(enabled));
+      var soundText = soundBtn.querySelector('.sound-btn-text');
+      if (soundText) soundText.textContent = enabled ? 'SOUND ON' : 'SOUND OFF';
+      // Reveal only after the saved preference has been applied, preventing
+      // an OFF -> ON flash during page navigation.
+      soundBtn.classList.remove('sound-preference-pending');
+    }
+    window.__eventSparkSoundEnabled = enabled;
+  } catch(e) {
+    var fallbackBtn = document.getElementById('sound-toggle-btn');
+    if (fallbackBtn) {
+      fallbackBtn.classList.remove('active');
+      fallbackBtn.setAttribute('aria-pressed', 'false');
+      var fallbackText = fallbackBtn.querySelector('.sound-btn-text');
+      if (fallbackText) fallbackText.textContent = 'SOUND OFF';
+      fallbackBtn.classList.remove('sound-preference-pending');
+    }
+    window.__eventSparkSoundEnabled = false;
+  }
+})();
+</script>
+
+
+    <!-- Navigation Tabs -->
+    <div class="admin-tabs" role="tablist">
+      <button class="admin-tab-btn active" data-tab="overview">
+        <span>📊</span><span>OVERVIEW</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="checkin">
+        <span>🎟️</span><span>TURNSTILE CHECK-IN</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="host-requests">
+        <span>📬</span><span>HOST PROPOSALS</span>
+        <span id="tab-pending-badge" class="badge-tag" style="padding: 1px 6px; font-size: 0.6rem;">0</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="registrations">
+        <span>👥</span><span>BOOKED ATTENDEES</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="events">
+        <span>⚡</span><span>EVENT CANON</span>
+      </button>
+      <button class="admin-tab-btn" data-tab="subscribers">
+        <span>✉️</span><span>VIP SUBSCRIBERS</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <div id="tab-content-overview" class="tab-pane">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">TOTAL REVENUE (INR)</div>
+          <div class="kpi-value" id="kpi-revenue">₹ 0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">TOTAL PASSES BOOKED</div>
+          <div class="kpi-value" id="kpi-registrations">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">CHECKED IN TURNSTILE</div>
+          <div class="kpi-value" id="kpi-checked-in">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">ACTIVE PUBLISHED EVENTS</div>
+          <div class="kpi-value" id="kpi-published">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">PENDING HOST SUBMISSIONS</div>
+          <div class="kpi-value" id="kpi-pending-reqs" style="color: var(--neon-lime);">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">VIP SECRET DISPATCH SUBSCRIBERS</div>
+          <div class="kpi-value" id="kpi-subscribers">0</div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="section-header-editorial" style="margin-bottom: 1.5rem;">
+          <div>
+            <div class="section-label">// LIVE PULSE</div>
+            <h3 class="font-title" style="font-size: 1.3rem;">RECENT TICKET REGISTRATIONS</h3>
+          </div>
+          <button class="btn btn-outline" onclick="switchTab('registrations')">VIEW ALL PASSES</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="recent-registrations-table">
+            <thead>
+              <tr>
+                <th>TICKET CODE</th>
+                <th>PASS HOLDER</th>
+                <th>EVENT</th>
+                <th>TIER</th>
+                <th>AMOUNT</th>
+                <th>STATUS</th>
+                <th>DATE</th>
+              </tr>
+            </thead>
+            <tbody id="recent-registrations-body">
+              <tr><td colspan="7" style="text-align: center; padding: 2rem;">Loading latest registrations...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TURNSTILE CHECK-IN -->
+    <div id="tab-content-checkin" class="tab-pane" style="display: none;">
+      <div class="admin-card">
+        <div class="section-header-editorial" style="margin-bottom: 1rem;">
+          <div>
+            <div class="section-label">// HARDWARE TURNSTILE & QR VERIFIER</div>
+            <h3 class="font-title" style="font-size: 1.5rem;">SCAN OR ENTER PASS CODE</h3>
+          </div>
+          <span class="badge-tag badge-lime">SCANNER READY</span>
+        </div>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem;">
+          Use an optical 2D barcode scanner or type the attendee pass code (e.g. <code>ESP-ABCD-1234</code>) to instantly authenticate admission.
+        </p>
+
+        <div class="scanner-box">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">⚡</div>
+          <button type="button" id="start-qr-scanner" class="btn btn-outline" style="margin-bottom: 1rem; padding: 10px 20px;">SCAN QR WITH CAMERA</button>
+          <div id="qr-reader" style="display:none; max-width:520px; margin:0 auto 1.5rem; border-radius:10px; overflow:hidden;"></div>
+          <div id="qr-reader-status" style="display:none; color:var(--text-muted); font-size:.8rem; margin-bottom:1rem;"></div>
+          <form id="ticket-checkin-form">
+            <input type="text" id="checkin-ticket-code" class="scanner-input-large" placeholder="ESP-XXXX-XXXX" autocomplete="off" required>
+            <button type="submit" class="btn btn-primary" style="padding: 14px 32px;">AUTHENTICATE & CHECK IN</button>
+          </form>
+
+          <div id="checkin-result-banner" class="scan-status-banner"></div>
+        </div>
+
+        <div id="checkin-details-card" style="display: none; background: #101014; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 1.5rem; margin-top: 1.5rem;">
+          <h4 class="font-title" style="margin-bottom: 1rem; color: #fff;">AUTHENTICATED PASS SPECIFICATIONS</h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; font-size: 0.85rem;">
+            <div><span style="color: var(--text-muted);">HOLDER:</span> <strong id="scan-pass-holder" style="color: #fff;"></strong></div>
+            <div><span style="color: var(--text-muted);">EVENT:</span> <strong id="scan-pass-event" style="color: #fff;"></strong></div>
+            <div><span style="color: var(--text-muted);">TIER:</span> <strong id="scan-pass-tier" style="color: var(--neon-lime);"></strong></div>
+            <div><span style="color: var(--text-muted);">SEATS:</span> <strong id="scan-pass-count" style="color: #fff;"></strong></div>
+            <div><span style="color: var(--text-muted);">STATUS:</span> <strong id="scan-pass-status" style="color: var(--neon-lime);"></strong></div>
+            <div><span style="color: var(--text-muted);">CHECKED-IN AT:</span> <strong id="scan-pass-time" style="color: #fff;"></strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: HOST PROPOSALS -->
+    <div id="tab-content-host-requests" class="tab-pane" style="display: none;">
+      <div class="admin-card">
+        <div class="section-header-editorial" style="margin-bottom: 1.5rem;">
+          <div>
+            <div class="section-label">// CURATORIAL INTAKE</div>
+            <h3 class="font-title" style="font-size: 1.5rem;">HOST EVENT PROPOSALS</h3>
+          </div>
+          <span class="badge-tag badge-lime" id="proposals-count-badge">0 SUBMISSIONS</span>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>EVENT TITLE</th>
+                <th>ORGANIZER</th>
+                <th>CITY</th>
+                <th>DISCIPLINE</th>
+                <th>DATE / TIMING</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="host-requests-tbody">
+              <tr><td colspan="8" style="text-align: center; padding: 2rem;">Loading proposals...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: BOOKED ATTENDEES -->
+    <div id="tab-content-registrations" class="tab-pane" style="display: none;">
+      <div class="admin-card">
+        <div class="section-header-editorial" style="margin-bottom: 1.5rem;">
+          <div>
+            <div class="section-label">// ATTENDEE ROSTER</div>
+            <h3 class="font-title" style="font-size: 1.5rem;">CONFIRMED REGISTRATIONS</h3>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <input type="text" id="reg-search-input" class="search-input" placeholder="Search attendee, ticket code, email..." style="width: 260px;">
+            <button id="export-regs-btn" class="btn btn-outline" style="padding: 8px 16px;">EXPORT CSV</button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>TICKET CODE</th>
+                <th>NAME</th>
+                <th>EMAIL</th>
+                <th>EVENT</th>
+                <th>TIER</th>
+                <th>QTY</th>
+                <th>AMOUNT</th>
+                <th>STATUS</th>
+                <th>TIMESTAMP</th>
+              </tr>
+            </thead>
+            <tbody id="all-registrations-tbody">
+              <tr><td colspan="10" style="text-align: center; padding: 2rem;">Loading registrations...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: EVENT CANON -->
+    <div id="tab-content-events" class="tab-pane" style="display: none;">
+      <div class="admin-card">
+        <div class="section-header-editorial" style="margin-bottom: 1.5rem;">
+          <div>
+            <div class="section-label">// THE ROSTER</div>
+            <h3 class="font-title" style="font-size: 1.5rem;">CURATED EVENT DIRECTORY</h3>
+          </div>
+          <button id="open-create-event-modal-btn" class="btn btn-primary" style="padding: 8px 16px;">+ NEW EVENT</button>
+        </div>
+
+        <div id="admin-events-list" class="admin-event-list">
+          <div class="admin-event-empty">Loading event catalog...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: VIP SUBSCRIBERS -->
+    <div id="tab-content-subscribers" class="tab-pane" style="display: none;">
+      <div class="admin-card">
+        <div class="section-header-editorial" style="margin-bottom: 1.5rem;">
+          <div>
+            <div class="section-label">// PRIVATE FREQUENCY</div>
+            <h3 class="font-title" style="font-size: 1.5rem;">THE SECRET DISPATCH SUBSCRIBERS</h3>
+          </div>
+          <button id="export-subs-btn" class="btn btn-outline" style="padding: 8px 16px;">EXPORT CSV</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>SUBSCRIBER EMAIL</th>
+                <th>JOINED AT</th>
+              </tr>
+            </thead>
+            <tbody id="admin-subscribers-tbody">
+              <tr><td colspan="3" style="text-align: center; padding: 2rem;">Loading subscriber list...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Details Modal -->
+  <div id="admin-event-details-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-labelledby="admin-event-details-title">
+    <div class="modal-dialog admin-event-details-dialog">
+      <button class="modal-close-btn admin-event-details-close" aria-label="Close event details">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="admin-event-details-content"></div>
+    </div>
+  </div>
+
+  <!-- Create Event Modal for Admin -->
+  <div id="admin-create-event-modal" class="modal-overlay" aria-hidden="true" role="dialog">
+    <div class="modal-dialog" style="max-width: 680px; padding: 2.5rem;">
+      <button class="modal-close-btn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="badge-tag badge-lime" style="margin-bottom: 0.5rem;">CURATORIAL DIRECTORY</div>
+      <h3 id="admin-event-modal-title" class="font-display" style="font-size: 1.8rem; margin-bottom: 1.5rem;">PUBLISH NEW EVENT</h3>
+
+      <form id="admin-create-event-form">
+        <input type="hidden" id="admin-event-edit-id" value="">
+        <div class="host-form-grid">
+          <div class="form-group-full"><label class="form-label" for="new-event-title">EVENT TITLE *</label><input type="text" id="new-event-title" class="form-input" required></div>
+          <div><label class="form-label" for="new-event-cat">CATEGORY *</label><input type="text" id="new-event-cat" class="form-input" placeholder="College / Concert / Corporate"></div>
+          <div><label class="form-label" for="new-event-icon">ICON / SYMBOL</label><input type="text" id="new-event-icon" class="form-input" placeholder="🎓"></div>
+          <div><label class="form-label" for="new-event-index">DISPLAY INDEX</label><input type="text" id="new-event-index" class="form-input" placeholder="01"></div>
+          <div><label class="form-label" for="new-event-badge">BADGE</label><input type="text" id="new-event-badge" class="form-input" placeholder="HEADLINE / CONCERT"></div>
+          <div><label class="form-label" for="new-event-status-label">DISPLAY STATUS</label><input type="text" id="new-event-status-label" class="form-input" placeholder="PASSES OPEN / SELLING FAST"></div>
+          <div><label class="form-label" for="new-event-city">CITY / REGION *</label><select id="new-event-city" class="form-select" required><option value="">Select Indian city</option><option>Mumbai</option><option>Pune</option><option>Bangalore</option><option>Delhi NCR</option><option>Hyderabad</option><option>Nashik</option><option>Goa</option><option>Ahmedabad</option><option>Jaipur</option><option>Kolkata</option><option>Chennai</option><option>Lucknow</option><option>Indore</option><option>Surat</option><option>Chandigarh</option><option>Kochi</option><option>Nagpur</option><option>Bhubaneswar</option><option>Thiruvananthapuram</option></select></div>
+          <div><label class="form-label" for="new-event-venue">VENUE & ADDRESS</label><input type="text" id="new-event-venue" class="form-input"></div>
+          <div><label class="form-label" for="new-event-date">DATE *</label><input type="text" id="new-event-date" class="form-input" required></div>
+          <div><label class="form-label" for="new-event-timing">TIMING / DOORS</label><input type="text" id="new-event-timing" class="form-input"></div>
+          <div><label class="form-label" for="new-event-age">AGE LIMIT</label><input type="text" id="new-event-age" class="form-input" placeholder="All ages / 18+"></div>
+          <div><label class="form-label" for="new-event-price">STARTING PRICE (INR)</label><input type="number" id="new-event-price" class="form-input" min="0" step="1"></div>
+          <div><label class="form-label" for="new-event-guests">SPEAKERS / ARTISTS / GUESTS</label><textarea id="new-event-guests" class="form-textarea" rows="3" placeholder="One per line or semicolon separated"></textarea></div>
+          <div><label class="form-label" for="new-event-tags">TAGS</label><textarea id="new-event-tags" class="form-textarea" rows="3" placeholder="AI, Robotics, Hackathon"></textarea></div>
+          <div class="form-group-full"><label class="form-label" for="new-event-desc">SHORT DESCRIPTION *</label><textarea id="new-event-desc" class="form-textarea" rows="4" required></textarea></div>
+          <div class="form-group-full"><label class="form-label" for="new-event-details">FULL EVENT DETAILS</label><textarea id="new-event-details" class="form-textarea" rows="5"></textarea></div>
+          <div class="form-group-full"><label class="form-label" for="new-event-schedule">EVENT SCHEDULE / PROGRAM</label><textarea id="new-event-schedule" class="form-textarea" rows="5" placeholder="09:00 — Doors open
+10:00 — Opening keynote"></textarea></div>
+          <div class="form-group-full"><label class="form-label" for="new-event-tiers">TICKET TIERS</label><textarea id="new-event-tiers" class="form-textarea" rows="6" placeholder="General Admission | 199 | Standard entry
+VIP | 499 | Priority entry + lounge"></textarea><small style="color:var(--text-muted);display:block;margin-top:6px;">One tier per line: NAME | PRICE IN INR | DESCRIPTION</small></div>
+          <div><label class="form-label" for="new-event-image">CARD IMAGE URL</label><input type="url" id="new-event-image" class="form-input" placeholder="https://..."></div>
+          <div><label class="form-label" for="new-event-banner">BANNER IMAGE URL</label><input type="url" id="new-event-banner" class="form-input" placeholder="https://..."></div>
+          <div><label class="form-label" for="new-event-format">EVENT FORMAT</label><input type="text" id="new-event-format" class="form-input" placeholder="In-person / Online / Hybrid"></div>
+          <div><label class="form-label" for="new-event-capacity">CAPACITY</label><input type="number" id="new-event-capacity" class="form-input" min="0"></div>
+          <div><label class="form-label" for="new-event-website">WEBSITE / EVENT PAGE</label><input type="url" id="new-event-website" class="form-input"></div>
+          <div><label class="form-label" for="new-event-social">SOCIAL / INSTAGRAM</label><input type="url" id="new-event-social" class="form-input"></div>
+          <div><label class="form-label" for="new-event-map">MAP / LOCATION LINK</label><input type="url" id="new-event-map" class="form-input"></div>
+          <div><label class="form-label" for="new-event-refund">REFUND / CANCELLATION POLICY</label><input type="text" id="new-event-refund" class="form-input"></div>
+          <div class="form-group-full"><label class="form-label" for="new-event-accessibility">ACCESSIBILITY / SPECIAL REQUIREMENTS</label><textarea id="new-event-accessibility" class="form-textarea" rows="3"></textarea></div>
+          <div class="form-group-full"><label class="form-label" for="new-event-terms">ATTENDEE TERMS / ENTRY INSTRUCTIONS</label><textarea id="new-event-terms" class="form-textarea" rows="4"></textarea></div>
+          <div><label class="form-label" for="new-event-status">DATABASE STATUS</label><select id="new-event-status" class="form-select"><option value="draft">DRAFT</option><option value="pending">PENDING REVIEW</option><option value="published" selected>LIVE / PUBLISHED</option><option value="cancelled">CANCELLED</option></select></div>
+          <div style="display:flex;align-items:center;gap:8px;padding-top:24px;"><input type="checkbox" id="new-event-paid" style="accent-color:var(--neon-lime);width:18px;height:18px;"><label for="new-event-paid" style="font-size:.85rem;color:#fff;cursor:pointer;">PAID EVENT</label></div>
+          <div class="form-group-full" style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="new-event-featured" style="accent-color:var(--neon-lime);width:18px;height:18px;"><label for="new-event-featured" style="font-size:.85rem;color:#fff;cursor:pointer;">FEATURE ON HOMEPAGE SPOTLIGHT</label></div>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 12px;">
+          <button type="button" class="btn btn-outline modal-close-btn-trigger">CANCEL</button>
+          <button type="submit" id="admin-event-submit-btn" class="btn btn-primary">PUBLISH EVENT</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/admin.js?v=4000-auth2"></script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventSpark — Where Moments Ignite</title>
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">EventSpark</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="event-detail.html">Details</a></li>
+      <li><a href="contact.html" class="nav-cta">Register</a></li>
+    </ul>
+    <div class="nav-right">
+      <div id="authArea"></div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-tag">🎉 India's Premier Event Platform</div>
+      <h1 class="hero-title">
+        Discover<br/>
+        <span class="title-gradient">Extraordinary</span><br/>
+        Events
+      </h1>
+      <p class="hero-sub">From college fests to corporate summits, concerts to workshops — find, explore and register for events that spark your passion.</p>
+      <div class="hero-actions">
+        <a href="events.html" class="btn btn-primary">Explore Events <span>→</span></a>
+        <a href="host.html" class="btn btn-outline">Host an Event</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">2500+</span><span class="stat-label">Events</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">180K+</span><span class="stat-label">Attendees</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Cities</span></div>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="floating-card card-a">
+        <div class="fc-icon">🎓</div>
+        <div class="fc-info"><strong>TechFest 2025</strong><span>IIT Mumbai · Mar 15</span></div>
+      </div>
+      <div class="floating-card card-b">
+        <div class="fc-icon">🎵</div>
+        <div class="fc-info"><strong>Sunburn Arena</strong><span>Pune · Apr 2</span></div>
+      </div>
+      <div class="floating-card card-c">
+        <div class="fc-icon">💼</div>
+        <div class="fc-info"><strong>StartupConf</strong><span>Bangalore · Apr 18</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:3rem;">
+        <span class="section-label">Browse By Type</span>
+        <h2 class="section-title">Event <span>Categories</span></h2>
+      </div>
+      <div class="categories-grid">
+        <a href="events.html?cat=college" class="cat-card cat-college">
+          <div class="cat-icon">🎓</div>
+          <h3>College & Academic</h3>
+          <p>Fests, hackathons, seminars & cultural events</p>
+          <span class="cat-count">640+ Events</span>
+        </a>
+        <a href="events.html?cat=corporate" class="cat-card cat-corporate">
+          <div class="cat-icon">💼</div>
+          <h3>Corporate</h3>
+          <p>Conferences, summits, networking & workshops</p>
+          <span class="cat-count">480+ Events</span>
+        </a>
+        <a href="events.html?cat=concert" class="cat-card cat-concert">
+          <div class="cat-icon">🎵</div>
+          <h3>Concerts & Entertainment</h3>
+          <p>Live music, comedy shows, art exhibitions</p>
+          <span class="cat-count">720+ Events</span>
+        </a>
+        <a href="events.html?cat=general" class="cat-card cat-general">
+          <div class="cat-icon">🌟</div>
+          <h3>General</h3>
+          <p>Sports, food fests, community & charity events</p>
+          <span class="cat-count">660+ Events</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED EVENTS -->
+  <section class="featured-section">
+    <div class="container">
+      <div class="featured-header">
+        <div>
+          <span class="section-label">Don't Miss Out</span>
+          <h2 class="section-title">Featured <span>Events</span></h2>
+        </div>
+        <a href="events.html" class="btn btn-outline">View All →</a>
+      </div>
+      <div class="events-grid" id="featuredEvents"></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:3.5rem;">
+        <span class="section-label">Simple Process</span>
+        <h2 class="section-title">How It <span>Works</span></h2>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">🔍</div>
+          <h3>Discover</h3>
+          <p>Browse thousands of events across categories and cities</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">📋</div>
+          <h3>Explore</h3>
+          <p>Read event details, check schedules and speakers</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">✅</div>
+          <h3>Register</h3>
+          <p>Fill the form and confirm your spot in seconds</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon">🎉</div>
+          <h3>Attend</h3>
+          <p>Show up and enjoy an unforgettable experience</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-box">
+        <div class="nl-orb nl-orb1"></div>
+        <div class="nl-orb nl-orb2"></div>
+        <div class="nl-content">
+          <h2>Stay in the <span>Loop</span></h2>
+          <p>Get notified about upcoming events near you. No spam, ever.</p>
+          <div class="nl-form">
+            <input type="email" placeholder="Enter your email address" id="nlEmail" />
+            <button class="btn btn-primary" onclick="subscribeNewsletter()">Subscribe</button>
+          </div>
+          <p class="nl-note" id="nlMsg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo">EventSpark</a>
+        <p>Your one-stop destination for discovering and managing all types of events across India.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="events.html">Browse Events</a></li>
+          <li><a href="contact.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="events.html?cat=college">College Events</a></li>
+          <li><a href="events.html?cat=corporate">Corporate</a></li>
+          <li><a href="events.html?cat=concert">Concerts</a></li>
+          <li><a href="events.html?cat=general">General</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">📧 hello@eventspark.in</a></li>
+          <li><a href="#">📞 +91 98765 43210</a></li>
+          <li><a href="#">📍 Nashik, Maharashtra</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 <span>EventSpark</span>. Built with ❤️ as an Internship Project.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="auth-guard.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
